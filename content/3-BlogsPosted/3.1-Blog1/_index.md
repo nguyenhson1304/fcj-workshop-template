@@ -1,31 +1,36 @@
 ---
 title: "Blog 1"
-date: 2024-01-01
+date: 2026-11-23
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# Optimizing Data Lake Storage on Amazon S3: Storage Classes, Lifecycle Policies & Cost Traps
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+When building a multi-zone Data Lake on **Amazon S3** (`raw/`, `curated/`, `analytics/`), keeping all datasets in the default **S3 Standard** tier becomes expensive as historical logs and database dumps accumulate over time. Based on official AWS documentation, this post analyzes how to align S3 Storage Classes with data access patterns and avoid hidden billing pitfalls.
 
-Key points to know:
+### Key Points Covered
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+- **Data Temperature Tiering:** Separating Data Lake objects into **Hot** (0–30 days, actively queried by AWS Glue and Amazon Athena), **Warm** (30–90 days, occasional ad-hoc validation), and **Cold** (90+ days, retained for compliance, auditing, or pipeline reprocessing).
+- **Choosing the Right S3 Storage Class:**
+  - **S3 Standard:** Millisecond retrieval with zero retrieval fees, ideal for active `curated/` and `analytics/` datasets.
+  - **S3 Standard-IA:** Lower storage cost with per-GB retrieval fees and a 30-day minimum storage duration for infrequently accessed historical data.
+  - **S3 Glacier Instant Retrieval:** Significant storage savings with millisecond access (90-day minimum duration), well-suited for long-term `raw/` data that may still require immediate Athena queries.
+  - **S3 Glacier Deep Archive:** Lowest-cost storage for multi-year compliance archives (12–48 hour restore time, 180-day minimum duration).
+  - **S3 Intelligent-Tiering:** Automated tier movement with zero retrieval fees when access patterns are unpredictable.
+- **Automating Transitions with S3 Lifecycle Policies:** Applying prefix-based rules to transition `raw/` data to colder tiers after 30 days and automatically expire temporary staging or Athena query result folders after 7 days.
+- **Four Billing Traps to Avoid:**
+  1. **Small-File Transition Fees:** Transitioning millions of tiny files (<128 KB) incurs per-request transition charges that can exceed storage savings; compact files first or apply minimum object size filters.
+  2. **Minimum Storage Duration Penalties:** Deleting objects before their 30-, 90-, or 180-day minimum period results in prorated early-deletion charges.
+  3. **Incomplete Multipart Uploads:** Interrupted large uploads leave hidden, billable parts in the bucket unless cleaned up automatically via a 7-day lifecycle abort rule.
+  4. **Unmanaged Noncurrent Versions:** Overwriting files in versioned buckets retains old versions indefinitely unless noncurrent expiration rules are configured.
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+### Post Link & References
 
-...Image...
-
-...Link...
-
-...Guide...
+- **Facebook Group Post:** [View Blog 1 on AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) 
+![Proof of Blog 1 posted in AWS Study Group](/images/3-blogposted/01.png)
+- **Official AWS References:**
+  - [Amazon S3 Storage Classes](https://aws.amazon.com/s3/storage-classes/)
+  - [Managing Your Storage Lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)
+  - [Amazon S3 Pricing](https://aws.amazon.com/s3/pricing/)

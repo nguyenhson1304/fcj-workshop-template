@@ -1,126 +1,67 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-10-31
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+# Summary Report: “FCAJ Community Day”
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+### Event Information
+
+- **Event Name:** FCAJ Community Day
+- **Date & Time:** 09:00 AM – 12:00 PM, Saturday, October 31, 2026
+- **Location:** Bitexco Financial Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City
+- **Role:** Attendee
 
 ### Event Objectives
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Learn practical engineering lessons on building scalable "software factories," modern serverless web architectures, and asynchronous systems on AWS.
+- Gain career preparation advice from educators and former AWS interns who successfully completed the 3-month FCAJ journey.
+- Discover how to start and maintain consistent open-source contributions to strengthen technical skills and professional visibility.
+- Connect with fellow interns, community speakers, and AWS builders in Ho Chi Minh City.
 
-### Speakers
+### Agenda & Key Highlights
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+#### 1. Lessons Learned from Building Software Factories (09:00 – 09:25 AM)
+- Explored real-world experiences in designing standardized, repeatable delivery pipelines ("software factories") at scale.
+- Highlighted common operational pitfalls when scaling engineering workflows and practical practices that consistently work in production.
 
-### Key Highlights
+#### 2. Education & Industry Readiness (09:30 – 09:55 AM)
+- Shared an educator's perspective on preparing the next generation of cloud talent.
+- Discussed essential technical foundations, problem-solving habits, and soft skills students should cultivate to bridge the gap between university coursework and enterprise expectations.
 
-#### Identifying the drawbacks of legacy application architecture
+#### 3. AWS Lambda Web Functions: Rethinking Serverless Web Architecture (10:00 – 10:25 AM)
+- Examined how native HTTP support and 128-request multi-concurrency reshape serverless compute models.
+- Discussed eliminating adapter overhead and leveraging Active CPU Billing for cost efficiency, supported by live performance benchmarks comparing Serverless against Docker on EC2/ECS.
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+#### 4. Amazon SQS: Building Asynchronous Systems (10:30 – 11:00 AM)
+- Covered why modern distributed systems rely on asynchronous processing to absorb traffic spikes and prevent cascading failures.
+- Demonstrated how **Amazon SQS** decouples producers from consumers, improves fault tolerance, and scales system components independently using proven messaging patterns.
 
-#### Transitioning to modern application architecture – Microservices
+#### 5. My 3-Month AWS Internship Journey (11:00 – 11:25 AM)
+- Heard firsthand reflections from a past intern on navigating the 3-month FCAJ program and applying AWS services to a real-world capstone project.
+- Gained practical tips on time management, documentation, and troubleshooting during project execution.
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+#### 6. Start & Maintain Consistency with Open Source Contributing (11:30 AM – 12:00 PM)
+- Outlined actionable steps for making a first open-source contribution from scratch.
+- Emphasized building a sustainable daily/weekly habit around open-source work and its long-term impact on code quality, collaboration, and career growth.
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+### Key Takeaways & Personal Reflection
 
-#### Domain-Driven Design (DDD)
+- **Decoupling for Resilience:** Seeing practical **Amazon SQS** patterns reinforced how message queues protect downstream processing pipelines from sudden bursts of incoming data or transient downstream slowdowns.
+- **Standardization & Repeatability:** The "software factories" session highlighted that repeatable automation and clear documentation are just as critical as writing the core application or pipeline logic.
+- **Roadmap for the Second Half of My Internship:** Hearing alumni experiences from the 3-month AWS internship gave me a clearer benchmark for structuring my upcoming Data Engineering project, managing milestones, and presenting technical trade-offs.
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+### Applying to My Data Engineering Internship
 
-#### Event-Driven Architecture
+- **Event-Driven & Decoupled Pipeline Design:** Apply asynchronous decoupling principles when designing data ingestion and ETL workflows so upstream producers and downstream processing jobs operate independently and handle failures gracefully.
+- **Project Execution Discipline:** Use the timeline and documentation lessons shared during the internship journey session to plan and execute my Weeks 7–12 Data Engineering Proposal and Workshop smoothly.
+- **Community & Open-Source Mindset:** Maintain clean, reproducible code and clear bilingual documentation in my public GitHub repository so other builders can easily follow and learn from my workshop.
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+### Event Check-in Photos
 
-#### Compute Evolution
+![Check-in at FCAJ Community Day](/images/4-events/02.png)
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
-
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
-
-### Key Takeaways
-
-#### Design Mindset
-
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
-
-### Applying to Work
-
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
-
-### Event Experience
-
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
-
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
-
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
-
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+> Attending FCAJ Community Day at the midpoint of my internship provided a great mix of deep technical sessions—such as asynchronous architectures with Amazon SQS and modern Lambda capabilities—and practical advice from alumni and educators on finishing the 3-month AWS journey strong.

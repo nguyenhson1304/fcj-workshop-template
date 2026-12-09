@@ -1,126 +1,64 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-10-02
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+# Summary Report: “Fireside Chat with Dr. Werner Vogels”
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+### Event Information
+
+- **Event Name:** Fireside Chat with Dr. Werner Vogels
+- **Date & Time:** 08:30 AM – 12:00 PM, Friday, October 2, 2026
+- **Location:** Bitexco Financial Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City
+- **Role:** Attendee
 
 ### Event Objectives
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Hear directly from **Dr. Werner Vogels** (VP & CTO of Amazon) on the architectural evolution of AWS and building resilient cloud infrastructure at global scale.
+- Understand how the rise of Generative AI is redefining the role and required skill set of modern software and data engineers.
+- Gain practical career and engineering mindset advice for students and early-career builders entering the cloud ecosystem.
+- Connect with peers, mentors, and technology professionals in the Vietnam AWS community.
 
-### Speakers
+### Featured Speaker
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+- **Dr. Werner Vogels** – Vice President and Chief Technology Officer (CTO), Amazon
 
-### Key Highlights
+### Key Highlights & Core Content
 
-#### Identifying the drawbacks of legacy application architecture
+#### 1. AWS Architecture Philosophy & Customer-Driven Engineering
+- Dr. Vogels walked through how Amazon built its foundational cloud technologies in-house to solve massive scaling challenges.
+- Highlighted how shifting the economic model of IT infrastructure to put customer needs first became the driving force behind AWS's growth and innovation.
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+#### 2. The Evolution of Engineers in the AI Era: The “Renaissance Developer”
+- Addressing a common concern among students and developers—whether AI will replace engineering jobs—Dr. Vogels introduced the concept of the **Renaissance Developer**.
+- Rather than viewing AI as a replacement, he emphasized that engineering roles are evolving: writing boilerplate code is only a small fraction of the job, while uniquely human judgment, architectural reasoning, and adaptability remain irreplaceable.
 
-#### Transitioning to modern application architecture – Microservices
+#### 3. Five Essential Pillars of a Modern Engineer
+To thrive alongside AI tools, Dr. Vogels outlined five core traits every engineer should cultivate:
+- **Relentless Curiosity & Lifelong Learning:** Frameworks, languages, and AI models change rapidly; staying curious and continuously updating one's fundamentals is non-negotiable.
+- **Holistic Systems Thinking:** Looking beyond an isolated script or single service to understand how data flows, dependencies, and failure modes interact across an entire distributed architecture.
+- **Effective Communication:** Often underestimated in technical roles, strong engineers actively listen to uncover the real business problem and clearly explain technical trade-offs and cost implications to non-technical stakeholders.
+- **End-to-End Ownership:** Taking full accountability for the reliability, security, and quality of systems in production—even when AI assistants help generate code, the engineer remains responsible for every line deployed.
+- **Broad Cross-Disciplinary Knowledge (T-Shaped Expertise):** Combining deep specialization in one core domain with working knowledge of adjacent areas (databases, frontend, networking, and business logic) to collaborate seamlessly across teams.
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+### Key Takeaways & Personal Reflection
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+- **AI as an Amplifier, Not a Substitute:** Generative AI accelerates implementation, but human passion, critical thinking, and architectural discipline are what create lasting value.
+- **Accountability Over Automation:** In data and cloud engineering, blindly trusting AI-generated configurations or queries can introduce silent data corruption or security gaps; rigorous validation and ownership are essential.
+- **Broadening Beyond Code:** Growing into a well-rounded engineer requires balancing deep technical execution with system-level awareness and clear communication.
 
-#### Domain-Driven Design (DDD)
+### Applying to My Data Engineering Internship
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+- **End-to-End Pipeline Ownership:** When building my FCAJ Data Engineering project, I will focus not just on writing ETL scripts, but on the entire lifecycle—data quality, IAM security, cost efficiency, and automated monitoring.
+- **Systems-Level Design:** Instead of treating AWS services (S3, Glue, Athena, CloudWatch) in isolation, I will design how they interact as a cohesive, fault-tolerant data platform.
+- **T-Shaped Growth:** Alongside strengthening my core Data Engineering skills, I am actively expanding my understanding of cloud networking, FinOps, and clear technical documentation.
 
-#### Event-Driven Architecture
+### Event Check-in Photos
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
 
-#### Compute Evolution
+![Check-in at Fireside Chat with Dr. Werner Vogels](/images/4-events/01.png)
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
-
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
-
-### Key Takeaways
-
-#### Design Mindset
-
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
-
-### Applying to Work
-
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
-
-### Event Experience
-
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
-
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
-
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
-
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
-
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
-
-#### Some event photos
-*Add your event photos here*  
-
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+> Participating in the Fireside Chat with Dr. Werner Vogels was an energizing start to my First Cloud AI Journey internship. His perspective on becoming a well-rounded, systems-minded engineer gave me a clear roadmap for how to approach both my technical learning and my upcoming AWS Data Engineering project.

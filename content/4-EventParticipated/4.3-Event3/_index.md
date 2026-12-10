@@ -56,7 +56,6 @@ pre: " <b> 4.3. </b> "
 
 ### Event Check-in Photos
 
-*(Save your check-in photo at Bitexco Financial Tower as `static/images/4-events/03.png`)*
 
 ![Check-in at Buildathon Kickoff: Code the Future with CMC Global](/images/4-events/03.png)
 

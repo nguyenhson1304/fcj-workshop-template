@@ -1,39 +1,36 @@
 ---
 title: "Self-Assessment"
-date: 2024-01-01
+date: 2026-12-28
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+During my internship at **Amazon Web Services Vietnam – First Cloud AI Journey (FCAJ) Program** from **October 5, 2026** to **January 1, 2027**, I had the opportunity to bridge academic theory with hands-on cloud engineering practices in a structured, real-world environment[cite: 1].
 
-During my internship at **[Company/Organization Name]** from **[start date]** to **[end date]**, I had the opportunity to learn, practice, and apply the knowledge acquired in school to a real-world working environment.  
-I participated in **[briefly describe the main project or task]**, through which I improved my skills in **[list skills: programming, analysis, reporting, communication, etc.]**.  
+Focusing on the **Data Engineer** track, I completed six weeks of foundational training across core AWS services (IAM, VPC, EC2, S3, RDS, Lambda, Glue, Athena, and CloudWatch), published three technical articles to the **AWS Study Group** community, attended three industry and community workshops, and designed and implemented an end-to-end **[Insert Your Capstone Project Title, e.g., Serverless Event-Driven Data Lake & Analytics Pipeline]** workshop[cite: 1, 2]. Through these milestones, I strengthened my skills in cloud architecture design, serverless ETL development, SQL analytics, cost optimization (FinOps), and bilingual technical documentation[cite: 1, 2].
 
-In terms of work ethic, I always strived to complete tasks well, complied with workplace regulations, and actively engaged with colleagues to improve work efficiency.
+Regarding work ethic, I maintained a proactive learning attitude, adhered to program guidelines and security best practices, and collaborated closely with mentors and teammates to troubleshoot technical challenges and deliver quality outputs on schedule[cite: 1, 2].
 
-To objectively reflect on my internship period, I would like to evaluate myself based on the following criteria:
+To objectively reflect on my performance throughout the internship, I evaluate myself across the following criteria:
 
 | No. | Criteria                            | Description                                                                                      | Good | Fair | Average |
 | --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | ---- | ------- |
-| 1   | **Professional knowledge & skills** | Understanding of the field, applying knowledge in practice, proficiency with tools, work quality | ✅    | ☐    | ☐       |
-| 2   | **Ability to learn**                | Ability to absorb new knowledge and learn quickly                                                | ☐    | ✅    | ☐       |
-| 3   | **Proactiveness**                   | Taking initiative, seeking out tasks without waiting for instructions                            | ✅    | ☐    | ☐       |
-| 4   | **Sense of responsibility**         | Completing tasks on time and ensuring quality                                                    | ✅    | ☐    | ☐       |
-| 5   | **Discipline**                      | Adhering to schedules, rules, and work processes                                                 | ☐    | ☐    | ✅       |
-| 6   | **Progressive mindset**             | Willingness to receive feedback and improve oneself                                              | ☐    | ✅    | ☐       |
-| 7   | **Communication**                   | Presenting ideas and reporting work clearly                                                      | ☐    | ✅    | ☐       |
-| 8   | **Teamwork**                        | Working effectively with colleagues and participating in teams                                   | ✅    | ☐    | ☐       |
-| 9   | **Professional conduct**            | Respecting colleagues, partners, and the work environment                                        | ✅    | ☐    | ☐       |
-| 10  | **Problem-solving skills**          | Identifying problems, proposing solutions, and showing creativity                                | ☐    | ✅    | ☐       |
-| 11  | **Contribution to project/team**    | Work effectiveness, innovative ideas, recognition from the team                                  | ✅    | ☐    | ☐       |
+| 1   | **Professional knowledge & skills** | Understanding of cloud & data engineering concepts, practical application, tool proficiency, and output quality | ✅    | ☐    | ☐       |
+| 2   | **Ability to learn**                | Ability to absorb new AWS services, architectures, and best practices quickly                    | ✅    | ☐    | ☐       |
+| 3   | **Proactiveness**                   | Taking initiative to explore documentation, test labs, and resolve blockers independently       | ✅    | ☐    | ☐       |
+| 4   | **Sense of responsibility**         | Completing weekly worklogs, group blogs, and workshop deliverables on time and accurately        | ✅    | ☐    | ☐       |
+| 5   | **Discipline**                      | Adhering to schedules, program regulations, and cloud resource clean-up routines                 | ☐    | ✅    | ☐       |
+| 6   | **Progressive mindset**             | Willingness to receive feedback from mentors and refine designs iteratively                      | ✅    | ☐    | ☐       |
+| 7   | **Communication**                   | Presenting architectural ideas, writing clear documentation, and reporting progress effectively   | ☐    | ✅    | ☐       |
+| 8   | **Teamwork**                        | Collaborating effectively with group members on shared blogs and peer reviews                    | ☐    | ☐    | ✅       |
+| 9   | **Professional conduct**            | Respecting mentors, fellow interns, and community standards                                      | ✅    | ☐    | ☐       |
+| 10  | **Problem-solving skills**          | Diagnosing configuration/pipeline issues, evaluating trade-offs, and proposing solutions        | ☐    | ✅    | ☐       |
+| 11  | **Contribution to project/team**    | Delivering practical technical articles, reproducible lab guides, and constructive discussions    | ✅    | ☐    | ☐       |
 | 12  | **Overall**                         | General evaluation of the entire internship period                                               | ✅    | ☐    | ☐       |
 
 ### Needs Improvement
 
-* Strengthen discipline and strictly comply with the rules and regulations of the company or any organization  
-* Improve problem-solving thinking  
-* Enhance communication skills in both daily interactions and professional contexts, including handling situations effectively
+- **Time Management & Operational Discipline:** Build stricter personal milestone schedules when juggling parallel tasks (such as writing technical documentation alongside hands-on pipeline debugging) and maintain consistent post-lab resource clean-up checklists[cite: 1, 2].
+- **Structured Root-Cause Problem Solving:** Continue sharpening systematic debugging skills—especially when diagnosing distributed cloud issues such as IAM permission boundaries, VPC routing, and data schema mismatches—before implementing fixes[cite: 1, 2].
+- **Technical Communication & Presentation:** Further improve clarity and conciseness when explaining architectural trade-offs, cost estimations, and technical solutions to both technical peers and non-technical stakeholders[cite: 2].

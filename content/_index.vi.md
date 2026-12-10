@@ -31,10 +31,10 @@ chapter: false
 
 ### Nội dung báo cáo
 
-1.  [Worklog](1-Worklog/)
-2.  [Proposal](2-Proposal/)
-3.  [Các bài blogs đã đăng](3-BlogsPosted/)
-4.  [Các events đã tham gia](4-EventParticipated/)
+1.  [Nhật ký công việc](1-Worklog/)
+2.  [Đề xuất](2-Proposal/)
+3.  [Các bài blog đã đăng](3-BlogsPosted/)
+4.  [Các sự kiện đã tham gia](4-EventParticipated/)
 5.  [Workshop](5-Workshop/)
 6.  [Tự đánh giá](6-Self-evaluation/)
-7.  [Chia sẻ, đóng góp ý kiến](7-Feedback/)
+7.  [Chia sẻ và phản hồi](7-Feedback/)

@@ -1,59 +1,28 @@
 ---
 title: "Worklog Tuần 5"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu Tuần 5:
+- Hiểu kiến trúc Cloud Data Lake trên S3 theo mô hình Bronze/Raw, Silver/Curated và Gold/Analytics
+- Nắm AWS Glue Data Catalog, Crawlers và ETL Jobs
+- Tối ưu truy vấn Athena bằng Apache Parquet và partitioning
+- Tìm hiểu Kinesis/Data Firehose và Amazon Redshift
 
-### Mục tiêu tuần 5:
+### Công việc thực hiện trong tuần:
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| 1 | Học thiết kế Data Lake và định dạng dữ liệu: `raw/`, `curated/`, `analytics/`, Parquet/ORC và partitioning | 02/11/2026 | 02/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 2 | Học AWS Glue Data Catalog, Crawlers, PySpark và Python Shell | 03/11/2026 | 03/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 3 | Tiếp nhận CSV/JSON vào S3 raw; chạy Glue Crawler và ETL sang Parquet partitioned trong curated | 04/11/2026 | 04/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 4 | Truy vấn Athena, đo dữ liệu quét và chi phí giữa CSV thô và Parquet partitioned | 05/11/2026 | 05/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 5 | Học streaming ingestion và data warehouse: Kinesis, Data Firehose và Redshift | 06/11/2026 | 06/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 6 | Mô phỏng Data Firehose → S3 bằng Python producer, truy vấn dữ liệu trong Athena và dọn tài nguyên | 07/11/2026 | 07/11/2026 | https://cloudjourney.awsfcaj.com/ |
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
-
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
-
-### Kết quả đạt được tuần 5:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+### Thành quả Tuần 5:
+- Xây Data Lake nhiều tầng trên S3 và tự động khám phá schema bằng Glue Crawler.
+- Chuyển dữ liệu thô sang Parquet partitioned, giảm dung lượng quét và chi phí truy vấn Athena.
+- Mô phỏng streaming ingestion bằng Python và Amazon Data Firehose.

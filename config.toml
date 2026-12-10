@@ -1,6 +1,6 @@
 baseURL = "https://nguyenhson1304.github.io/fcj-workshop-template/"
 relativeURLs = false
-canonifyURLs = false
+canonifyURLs = true
 defaultContentLanguage = "en"
 buildFuture = true
 

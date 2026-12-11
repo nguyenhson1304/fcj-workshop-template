@@ -1,32 +1,50 @@
 ---
-title : "Clean up"
-date : 2024-01-01
-weight : 6
-chapter : false
-pre : " <b> 5.6. </b> "
+title: "Clean-Up"
+date: 2026-12-11
+weight: 6
+chapter: false
+pre: "<b>5.6.</b>"
 ---
-Congratulations on completing this workshop! 
-In this workshop, you learned architecture patterns for accessing Amazon S3 without using the Public Internet. 
-+ By creating a gateway endpoint, you enabled direct communication between EC2 resources and Amazon S3, without traversing an Internet Gateway. 
-+ By creating an interface endpoint you extended S3 connectivity to resources running in your on-premises data center via AWS Site-to-Site VPN or Direct Connect. 
 
-#### clean up
-1. Navigate to Hosted Zones on the left side of Route 53 console. Click the name of *s3.us-east-1.amazonaws.com* zone. Click Delete and confirm deletion by typing delete. 
+To avoid ongoing hourly AWS charges—particularly from the VPC NAT Gateway (~$0.045/hour)—follow these steps in order to cleanly tear down all local and cloud resources once your workshop or demo is complete.
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/delete-zone.png)
+### 1. Stop and Remove Local Metabase Containers
 
-2. Disassociate the Route 53 Resolver Rule - myS3Rule from "VPC Onprem" and Delete it. 
+From the directory containing docker-compose.yml, stop the running Metabase Docker container:
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/vpc.png)
+```powershell
+docker compose down
+```
 
-4. Open the CloudFormation console  and delete the two CloudFormation Stacks that you created for this lab:
-+ PLOnpremSetup
-+ PLCloudSetup
+### 2. Empty All Amazon S3 Medallion Buckets
 
-![delete stack](/images/5-Workshop/5.6-Cleanup/delete-stack.png)
+AWS prevents Terraform from deleting S3 buckets that still contain objects. Empty all three buckets (including Athena query logs inside laplaptech-gold/athena-query-results/) using the AWS CLI:
 
-5. Delete S3 buckets
-+ Open S3 console
-+ Choose the bucket we created for the lab, click and confirm empty. Click delete and confirm delete.
+```powershell
+aws s3 rm s3://laplaptech-bronze --recursive
+aws s3 rm s3://laplaptech-silver --recursive
+aws s3 rm s3://laplaptech-gold --recursive
+```
 
-![delete s3](/images/5-Workshop/5.6-Cleanup/delete-s3.png)
+### 3. Destroy AWS Infrastructure with Terraform
+
+Navigate to the infrastructure directory and run terraform destroy:
+
+```powershell
+cd infrastructure
+terraform destroy -auto-approve
+```
+
+*(Note: AWS takes approximately 15–20 minutes to detach and delete the Elastic Network Interfaces (ENIs) associated with the private-subnet Lambda function before destroying the VPC.)*
+
+### 4. Final Verification in the AWS Console
+
+Once Terraform prints **Destroy complete!**, perform a quick check in **us-east-1** to confirm zero residual billable resources remain:
+
+- **VPC Console → NAT Gateways:** Confirm state shows **Deleted** (no Available NAT Gateways).
+- **S3 Console:** Confirm laplaptech-bronze, laplaptech-silver, and laplaptech-gold are removed.
+- **Secrets Manager:** Confirm laplaptech/clickhouse-credentials is deleted.
+
+**[Image Placeholder 5.6: Terraform Destroy Completion Output]**
+
+*Insert a screenshot of your terminal showing Destroy complete! with all AWS resources cleanly removed.*

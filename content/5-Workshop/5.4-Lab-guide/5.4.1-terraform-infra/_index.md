@@ -26,7 +26,7 @@ terraform init
 terraform fmt -check
 terraform validate
 terraform plan -out=tfplan
-terraform apply tfplan
+terraform apply tfplan```
 
 Wait approximately 2 to 3 minutes for the NAT Gateway and VPC endpoints to finish provisioning. Confirm that Terraform outputs the created bucket names, Lambda function ARN, and Step Functions state machine ARN.
 
@@ -36,13 +36,15 @@ Insert a screenshot of your terminal showing Apply complete! along with the Terr
 
 3. Store ClickHouse Credentials in AWS Secrets Manager
 Populate the newly provisioned secret with your remote ClickHouse connection parameters using the AWS CLI:
+```
 aws secretsmanager put-secret-value `
   --secret-id "laplaptech/clickhouse-credentials" `
   --secret-string '{"host":"applog.xomdata.com","port":443,"username":"<YOUR_CLICKHOUSE_USER>","password":"<YOUR_CLICKHOUSE_PASSWORD>","database":"laplaptech"}' `
   --region us-east-1
+```
 
 Verify that the secret value was saved properly without exposing credentials in logs:
-aws secretsmanager describe-secret --secret-id "laplaptech/clickhouse-credentials" --region us-east-1
+```aws secretsmanager describe-secret --secret-id "laplaptech/clickhouse-credentials" --region us-east-1```
 [Image Placeholder 5.4.1-B: AWS Secrets Manager Console Verification]
 
 Insert a screenshot of the laplaptech/clickhouse-credentials secret in the AWS Secrets Manager console.

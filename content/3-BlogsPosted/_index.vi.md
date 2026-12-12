@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-{{% notice warning %}}  
+<!-- {{% notice warning %}}  
 ⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+{{% /notice %}} -->
 
 Phần này liệt kê và tóm tắt ba bài blog kỹ thuật mà nhóm tôi đã chuẩn bị và đăng trong cộng đồng [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) trong thời gian thực tập, tập trung vào kiến trúc AWS Data Engineering, tối ưu chi phí và độ tin cậy của pipeline.
 

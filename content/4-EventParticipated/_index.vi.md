@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-{{% notice warning %}}
+<!-- {{% notice warning %}}
 ⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+{{% /notice %}} -->
 
 > Trong suốt kỳ thực tập First Cloud AI Journey (FCAJ), tôi đã tích cực tham gia các workshop kỹ thuật và buổi gặp gỡ cộng đồng do AWS và các tổ chức đối tác tổ chức. Các sự kiện này mang đến cơ hội học hỏi trực tiếp từ chuyên gia ngành, cập nhật xu hướng mới nhất về điện toán đám mây và AI, đồng thời kết nối với các builder và kỹ sư khác.
 

@@ -16,26 +16,26 @@ Hi there! This is my worklog - a record of my daily and weekly progress througho
 
 The following outlines the weekly tasks performed over a period of approximately three months (throughout the internship):
 
-**Week 1:** [Cloud Basics, Account Setup, IAM/EC2/CLI](1.1-week1/)
+**Week 1:** [Orientation, Global Infrastructure, Account Setup, IAM Basics & EC2/CLI](1.1-week1/)
 
-**Week 2:** [VPC Networking, Security Groups, ALB & Auto Scaling](1.2-week2/)
+**Week 2:** [Amazon VPC Networking, Security Groups, NACLs, ALB & Auto Scaling](1.2-week2/)
 
-**Week 3:** [Storage Services (S3, EBS, EFS) & Databases (RDS, DynamoDB)](1.3-week3/)
+**Week 3:** [Storage & Databases](1.3-week3/)
 
-**Week 4:** [Storage S3/EBS/EFS & Databases RDS/DynamoDB](1.4-week4/)
+**Week 4:** [Security & Identity](1.4-week4/)
 
-**Week 5:** [Security, KMS, Secrets Manager & Serverless Lambda/API Gateway](1.5-week5/)
+**Week 5:** [Serverless & Event-Driven Architecture](1.5-week5/)
 
-**Week 6:** [AWS Data Engineering — Glue, Athena, Parquet, Kinesis & Redshift](1.6-week6/)
+**Week 6:** [Containers, Observability & IaC](1.6-week6/)
 
-**Week 7:** [Project Phase 1: Proposal & Architecture Design](1.7-week7/)
+**Week 7:** [Cloud Data Lake Architecture](1.7-week7/)
 
-**Week 8:** [Project Phase 2: Core Infrastructure & Data Ingestion](1.8-week8/)
+**Week 8:** [Data Cataloging & Serverless ETL with AWS Glue](1.8-week8/)
 
-**Week 9:** [ETL Pipeline & Data Cataloging](1.9-week9/)
+**Week 9:** [Interactive SQL Analytics & Query Optimization with Amazon Athena](1.9-week9/)
 
-**Week 10:** [Analytics, Observability & Alerting](1.10-week10/)
+**Week 10:** [Real-Time Streaming Data Ingestion with Amazon Kinesis & Amazon Data Firehose](1.10-week10/)
 
-**Week 11:** [Testing, Clean-up Guide & Live Demo](1.11-week11/)
+**Week 11:** [Enterprise Data Warehousing & BI Visualization](1.11-week11/)
 
-**Week 12:** [Project Phase 6: Bilingual Polish & Final Presentation](1.12-week12/)
+**Week 12:** [Data Pipeline Orchestration, Data Governance & FinOps](1.12-week12/)

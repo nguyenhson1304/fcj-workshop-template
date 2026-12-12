@@ -5,29 +5,27 @@ weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-<!-- {{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}} -->
 
 ### Week 4 Objectives:
 
-- Master AWS IAM Least Privilege policies, AWS KMS encryption, and AWS Secrets Manager
-- Configure VPC Endpoints for private AWS service access without traversing the public internet
-- Understand Serverless computing with AWS Lambda, Amazon API Gateway, and event-driven messaging (SQS, SNS, Step Functions)
+- Master AWS IAM policy evaluation logic and the Principle of Least Privilege
+- Protect sensitive data at rest and in transit using AWS KMS (Key Management Service)
+- Eliminate hardcoded secrets using AWS Secrets Manager and SSM Parameter Store
+- Keep internal AWS traffic off the public internet using VPC Gateway & Interface Endpoints
 
 ### Tasks to be carried out this week:
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| 1 | - Deep dive into AWS IAM & Cryptography: <br>&emsp; + Least Privilege JSON Policies & IAM Policy Simulator <br>&emsp; + AWS KMS (Customer Managed Keys, SSE-KMS) & AWS Secrets Manager | 26/10/2026 | 26/10/2026 | https://cloudjourney.awsfcaj.com/ |
-| 2 | - **Practice (Security & VPC Endpoints):** <br>&emsp; + Store credentials in Secrets Manager and retrieve them via Python `boto3` <br>&emsp; + Configure an S3 Gateway VPC Endpoint for private subnet access | 27/10/2026 | 27/10/2026 | https://cloudjourney.awsfcaj.com/ |
-| 3 | - Study AWS Lambda & Amazon API Gateway: <br>&emsp; + Lambda Execution Roles, Layers, Cold Starts, and Event Sources <br>&emsp; + API Gateway REST/HTTP APIs & Lambda Proxy Integration | 28/10/2026 | 28/10/2026 | https://cloudjourney.awsfcaj.com/ |
-| 4 | - **Practice (Event-Driven Lambda):** <br>&emsp; + Create a Python Lambda function triggered automatically on S3 object upload (`s3:ObjectCreated:*`) <br>&emsp; + Package dependencies using Lambda Layers | 29/10/2026 | 29/10/2026 | https://cloudjourney.awsfcaj.com/ |
-| 5 | - Study Decoupled Messaging & Orchestration: <br>&emsp; + Amazon SQS (Queues & Dead-Letter Queues) & Amazon SNS (Pub/Sub) <br>&emsp; + AWS Step Functions for multi-step serverless workflows | 30/10/2026 | 30/10/2026 | https://cloudjourney.awsfcaj.com/ |
-| 6 | - **Practice (Serverless Workflow):** <br>&emsp; + Build an SNS -> SQS -> Lambda pipeline with a Dead-Letter Queue (DLQ) <br>&emsp; + Orchestrate sequential Lambda tasks in AWS Step Functions | 31/10/2026 | 31/10/2026 | https://cloudjourney.awsfcaj.com/ |
+| 1 | - Deep dive into AWS IAM: <br>&emsp; + Identity-based vs. Resource-based Policies <br>&emsp; + Policy JSON structure (`Effect`, `Action`, `Resource`, `Condition`) <br>&emsp; + Cross-account access & STS `AssumeRole` | 26/10/2026 | 26/10/2026 | https://cloudjourney.awsfcaj.com/ |
+| 2 | - **Practice (Least Privilege IAM):** <br>&emsp; + Write custom JSON IAM policies restricting access to specific S3 bucket prefixes <br>&emsp; + Validate permissions using the IAM Policy Simulator | 27/10/2026 | 27/10/2026 | https://cloudjourney.awsfcaj.com/ |
+| 3 | - Study Cryptography & Secrets Management: <br>&emsp; + AWS KMS (Customer Managed Keys vs. AWS Managed Keys, Envelope Encryption) <br>&emsp; + AWS Secrets Manager (automatic rotation) vs. SSM Parameter Store | 28/10/2026 | 28/10/2026 | https://cloudjourney.awsfcaj.com/ |
+| 4 | - **Practice (KMS & Secrets Manager):** <br>&emsp; + Create a KMS CMK and enforce default SSE-KMS encryption on an S3 bucket <br>&emsp; + Store database credentials in Secrets Manager and retrieve them dynamically via Python `boto3` | 29/10/2026 | 29/10/2026 | https://cloudjourney.awsfcaj.com/ |
+| 5 | - Study Private Connectivity & Security Auditing: <br>&emsp; + VPC Gateway Endpoints (S3, DynamoDB) vs. Interface Endpoints (PrivateLink) <br>&emsp; + AWS CloudTrail, AWS Config, and Amazon GuardDuty | 30/10/2026 | 30/10/2026 | https://cloudjourney.awsfcaj.com/ |
+| 6 | - **Practice (VPC Gateway Endpoint):** <br>&emsp; + Configure an S3 Gateway VPC Endpoint on a Private Route Table so private EC2/Lambda workloads access S3 with zero NAT Gateway data processing fees <br>&emsp; + Restrict S3 Bucket Policy using `aws:SourceVpce` | 31/10/2026 | 31/10/2026 | https://cloudjourney.awsfcaj.com/ |
 
 ### Week 4 Achievements:
 
-- Applied the Principle of Least Privilege in IAM and eliminated hardcoded secrets using AWS Secrets Manager and KMS.
-- Built event-driven serverless functions in AWS Lambda triggered directly by S3 events.
-- Designed decoupled, fault-tolerant workflows using SQS Dead-Letter Queues and AWS Step Functions.
+- Crafted fine-grained, least-privilege IAM policies in JSON and verified access boundaries with the IAM Policy Simulator.
+- Integrated AWS Secrets Manager and KMS encryption into Python workflows to keep credentials out of source code.
+- Configured an S3 Gateway VPC Endpoint, eliminating NAT Gateway data processing charges for intra-region S3 traffic while keeping data on the AWS private backbone.

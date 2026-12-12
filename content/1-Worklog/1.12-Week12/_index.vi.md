@@ -7,22 +7,26 @@ pre: " <b> 1.12. </b> "
 ---
 
 ### Mục tiêu Tuần 12:
-- Hoàn tất bản dịch song ngữ English và Vietnamese cho Worklog, Proposal và Workshop
-- Kiểm tra build Hugo, định dạng, hình ảnh và triển khai GitHub Pages
-- Chuẩn bị slide và luyện thuyết trình Workshop
-- Thuyết trình cuối và kiểm tra dọn dẹp tài nguyên AWS
+
+- Điều phối workflow Data Engineering phức tạp, nhiều bước bằng **AWS Step Functions** và **Amazon MWAA (Managed Workflows for Apache Airflow)**
+- Hiểu cơ chế quản trị Data Lake tập trung và kiểm soát truy cập chi tiết bằng **AWS Lake Formation**
+- Tổng hợp **FinOps** cho Data Engineering (ước tính chi phí, cost allocation tag và Well-Architected Data Analytics Lens)
+- Hoàn tất đánh giá thực tập cuối kỳ, kiểm tra tài liệu song ngữ và xác minh dọn dẹp tài khoản AWS
 
 ### Công việc thực hiện trong tuần:
+
 | Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | --- | --- | --- | --- | --- |
-| 1 | Hoàn thành bản dịch English và Vietnamese trên toàn bộ trang Markdown | 21/12/2026 | 21/12/2026 | https://workshop-sample.awsfcaj.com/ |
-| 2 | Rà code block, caption, link và cấu trúc điều hướng | 23/12/2026 | 23/12/2026 | |
-| 3 | Push cập nhật cuối lên GitHub và kiểm tra GitHub Pages | 25/12/2026 | 25/12/2026 | |
-| 4 | Tạo slide thuyết trình: problem, architecture, demo, cost và reflection | 28/12/2026 | 28/12/2026 | |
-| 5 | Luyện thuyết trình và xác minh không còn tài nguyên tính phí trong Cost Explorer | 30/12/2026 | 30/12/2026 | |
-| 6 | Thuyết trình Workshop cuối và tổng kết chương trình FCAJ | 01/01/2027 | 01/01/2027 | |
+| 1 | - Tìm hiểu điều phối Data Pipeline trên AWS: <br>&emsp; + AWS Step Functions (workflow Standard và Express, `Retry`, `Catch`, nhánh song song, tích hợp SDK cho Glue/Athena) <br>&emsp; + Tổng quan Amazon MWAA (DAG Apache Airflow được quản lý) và Step Functions | 21/12/2026 | 21/12/2026 | https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html |
+| 2 | - **Thực hành (Step Functions ETL State Machine):** <br>&emsp; + Xây Step Functions State Machine điều phối Data Ingestion → Glue Crawler → Glue ETL Job → SNS Alert khi lỗi <br>&emsp; + Mô phỏng task lỗi để xác minh retry tự động và thông báo lỗi SNS | 23/12/2026 | 23/12/2026 | https://docs.aws.amazon.com/step-functions/latest/dg/connect-glue.html |
+| 3 | - Tìm hiểu quản trị dữ liệu và bảo mật bằng AWS Lake Formation: <br>&emsp; + Mô hình quyền tập trung (bảo mật cấp table, column, row trên Athena, Glue và Redshift) <br>&emsp; + Data lineage, tagging (LF-Tags) và chia sẻ dữ liệu cross-account | 25/12/2026 | 25/12/2026 | https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html |
+| 4 | - Tìm hiểu AWS Well-Architected Data Analytics Lens và FinOps: <br>&emsp; + Rà soát pipeline dữ liệu theo các khía cạnh Operational Excellence, Security, Reliability, Performance và Cost Optimization <br>&emsp; + Cost Allocation Tag, AWS Pricing Calculator và AWS Cost Anomaly Detection | 28/12/2026 | 28/12/2026 | https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/analytics-lens.html |
+| 5 | - Hoàn thiện tài liệu song ngữ và xác minh repository: <br>&emsp; + Kiểm tra file Markdown tiếng Anh, tiếng Việt, Hugo build và triển khai GitHub Pages <br>&emsp; + Kiểm tra tất cả AWS Region trong Cost Explorer và Billing Dashboard để đảm bảo không còn tài nguyên đang tính phí | 30/12/2026 | 30/12/2026 | https://workshop-sample.awsfcaj.com/ |
+| 6 | - Tổng kết thực tập và thuyết trình cuối: <br>&emsp; + Trình bày báo cáo cuối kỳ và hoàn tất tổng kết chương trình thực tập FCAJ | 01/01/2027 | 01/01/2027 | https://cloudjourney.awsfcaj.com/ |
 
 ### Thành quả Tuần 12:
-- Xuất bản website Hugo song ngữ trên GitHub Pages.
-- Thuyết trình và bảo vệ thành công Workshop Data Engineering.
-- Xác minh đã dọn dẹp toàn bộ tài nguyên AWS.
+
+- Hoàn thành chương trình học 12 tuần gồm **AWS Cloud Foundations (Tuần 1–6)** và **AWS Data Engineering & Analytics (Tuần 7–12)**.
+- Xây workflow điều phối chịu lỗi bằng AWS Step Functions, tích hợp Glue Job, xử lý lỗi và cảnh báo SNS.
+- Nắm vững các khái niệm quản trị Data Lake chi tiết trong AWS Lake Formation và nguyên tắc Well-Architected FinOps cho nền tảng dữ liệu production.
+- Xác minh đã dọn dẹp toàn bộ tài nguyên AWS trên các Region dùng trong lab và hoàn tất website Hugo song ngữ.

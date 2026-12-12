@@ -52,7 +52,7 @@ Chúng tôi triển khai **Serverless Medallion Data Lakehouse** trên AWS và q
 
 Nền tảng tách biệt lớp lưu trữ, metadata và compute trên mạng AWS Multi-AZ an toàn cùng Lakehouse Medallion ba tầng:
 
-![Kiến trúc hệ thống](/images/2-Proposal/system-architecture.png)
+![Kiến trúc hệ thống](/images/2-Proposal/system.png)
 
 #### Các dịch vụ AWS và công cụ mã nguồn mở được sử dụng
 
@@ -114,29 +114,15 @@ Nền tảng tách biệt lớp lưu trữ, metadata và compute trên mạng AW
 
 #### Chi phí hạ tầng và vận hành (ước tính hàng tháng)
 
-*(Lưu ý: Chi phí phản ánh việc sử dụng để phát triển/demo đang hoạt động tại us-east-1; chạy `terraform destroy` khi không sử dụng sẽ loại bỏ chi phí NAT Gateway VPC phát sinh liên tục.)*
-
 * **Dịch vụ AWS:**
 
-  * **Amazon S3 Standard:** khoảng $0.05/tháng (khoảng 1–2 GB trên các bucket Bronze, Silver, Gold).
+![Ước tính giá các dịch vụ AWS](/images/2-Proposal/pricing-estimate.png)
 
-  * **AWS Lambda:** $0.00/tháng (nằm trong AWS Free Tier: 1 lần gọi mỗi ngày, bộ nhớ 512–1024 MB).
-
-  * **AWS Step Functions và EventBridge:** $0.00/tháng (nằm trong Free Tier: khoảng 30 state transition/tháng).
-
-  * **AWS Glue Data Catalog và Crawler:** khoảng $0.15/tháng (miễn phí 1 triệu catalog object đầu tiên; thời gian DPU chạy Crawler mỗi ngày ở mức tối thiểu).
-
-  * **Amazon Athena:** khoảng $0.10/tháng ($5.00/TB dữ liệu quét; nén Parquet giúp lượng quét hằng ngày của dbt và BI duy trì dưới vài GB).
-
-  * **AWS Secrets Manager:** $0.40/tháng (1 secret lưu thông tin xác thực ClickHouse).
-
-  * **Amazon VPC (NAT Gateway — 1 AZ):** khoảng $32.40/tháng (khoảng $0.045/giờ nếu chạy liên tục 24/7; khoảng $1.08/ngày trong những ngày workshop/demo hoạt động).
+https://calculator.aws/#/estimate?id=211aeb54cb2d931d7ce5e08ab5752fb07916d5e3
 
 * **Công cụ bên thứ ba / mã nguồn mở:**
 
   * **Terraform, dbt-athena, GitHub Actions, Metabase (Local/Docker):** $0.00/tháng.
-
-**Tổng ước tính:** **khoảng $0.70/tháng** (chỉ stack dữ liệu serverless) hoặc **khoảng $33.10/tháng** (bao gồm NAT Gateway một AZ chạy 24/7).
 
 ### 7. Đánh giá rủi ro
 

@@ -7,22 +7,24 @@ pre: " <b> 1.5. </b> "
 ---
 
 ### Mục tiêu Tuần 5:
-- Hiểu kiến trúc Cloud Data Lake trên S3 theo mô hình Bronze/Raw, Silver/Curated và Gold/Analytics
-- Nắm AWS Glue Data Catalog, Crawlers và ETL Jobs
-- Tối ưu truy vấn Athena bằng Apache Parquet và partitioning
-- Tìm hiểu Kinesis/Data Firehose và Amazon Redshift
+
+- Hiểu mô hình điện toán Serverless và cơ chế bên trong AWS Lambda (Execution Role, Layer, Cold Start, Concurrency)
+- Xây dựng RESTful/HTTP API bằng Amazon API Gateway
+- Tách rời workload phân tán bằng Amazon SQS, Dead-Letter Queue (DLQ), Amazon SNS và Amazon EventBridge
 
 ### Công việc thực hiện trong tuần:
+
 | Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | --- | --- | --- | --- | --- |
-| 1 | Học thiết kế Data Lake và định dạng dữ liệu: `raw/`, `curated/`, `analytics/`, Parquet/ORC và partitioning | 02/11/2026 | 02/11/2026 | https://cloudjourney.awsfcaj.com/ |
-| 2 | Học AWS Glue Data Catalog, Crawlers, PySpark và Python Shell | 03/11/2026 | 03/11/2026 | https://cloudjourney.awsfcaj.com/ |
-| 3 | Tiếp nhận CSV/JSON vào S3 raw; chạy Glue Crawler và ETL sang Parquet partitioned trong curated | 04/11/2026 | 04/11/2026 | https://cloudjourney.awsfcaj.com/ |
-| 4 | Truy vấn Athena, đo dữ liệu quét và chi phí giữa CSV thô và Parquet partitioned | 05/11/2026 | 05/11/2026 | https://cloudjourney.awsfcaj.com/ |
-| 5 | Học streaming ingestion và data warehouse: Kinesis, Data Firehose và Redshift | 06/11/2026 | 06/11/2026 | https://cloudjourney.awsfcaj.com/ |
-| 6 | Mô phỏng Data Firehose → S3 bằng Python producer, truy vấn dữ liệu trong Athena và dọn tài nguyên | 07/11/2026 | 07/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 1 | - Tìm hiểu kiến trúc AWS Lambda: <br>&emsp; + Mô hình gọi hàm (Synchronous, Asynchronous, Event Source Mapping) <br>&emsp; + Lambda Execution Role, Environment Variable, Layer và điều chỉnh Timeout/Memory | 02/11/2026 | 02/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 2 | - **Thực hành (Lambda hướng sự kiện):** <br>&emsp; + Tạo Python Lambda tự động được kích hoạt khi upload object lên S3 (`s3:ObjectCreated:*`) <br>&emsp; + Đóng gói thư viện Python bên ngoài thành Lambda Layer có thể tái sử dụng | 03/11/2026 | 03/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 3 | - Tìm hiểu Amazon API Gateway: <br>&emsp; + REST API và HTTP API <br>&emsp; + Lambda Proxy Integration, Request Validation, Throttling và CORS | 04/11/2026 | 04/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 4 | - **Thực hành (Serverless CRUD API):** <br>&emsp; + Đưa Lambda function ra API thông qua Amazon API Gateway, sử dụng DynamoDB làm backend <br>&emsp; + Kiểm thử API endpoint bằng `curl` và Postman | 05/11/2026 | 05/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 5 | - Tìm hiểu messaging và định tuyến sự kiện: <br>&emsp; + Amazon SQS (Standard và FIFO, Visibility Timeout, Dead-Letter Queue) <br>&emsp; + Amazon SNS (Pub/Sub fan-out) và Amazon EventBridge | 06/11/2026 | 06/11/2026 | https://cloudjourney.awsfcaj.com/ |
+| 6 | - **Thực hành (Pipeline sự kiện chịu lỗi):** <br>&emsp; + Xây kiến trúc fan-out SNS → SQS → Lambda với Dead-Letter Queue (DLQ) cho bản ghi lỗi <br>&emsp; + Định tuyến S3 event qua Amazon EventBridge để lọc theo rule | 07/11/2026 | 07/11/2026 | https://cloudjourney.awsfcaj.com/ |
 
 ### Thành quả Tuần 5:
-- Xây Data Lake nhiều tầng trên S3 và tự động khám phá schema bằng Glue Crawler.
-- Chuyển dữ liệu thô sang Parquet partitioned, giảm dung lượng quét và chi phí truy vấn Athena.
-- Mô phỏng streaming ingestion bằng Python và Amazon Data Firehose.
+
+- Xây dựng Python Lambda hướng sự kiện được kích hoạt tự động khi upload file lên S3 và đóng gói dependency bằng Lambda Layer.
+- Triển khai REST API serverless bằng Amazon API Gateway, Lambda và DynamoDB.
+- Triển khai kiến trúc messaging tách rời bằng SQS Dead-Letter Queue và EventBridge rule để tránh mất dữ liệu âm thầm khi xử lý lỗi.

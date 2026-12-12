@@ -9,7 +9,7 @@ pre: " <b> 5.3. </b> "
 The LaplapTech Cloud Data Lakehouse Platform decouples storage, metadata, and compute across a secure Multi-AZ AWS network and a three-tier Medallion Lakehouse (Bronze, Silver, Gold).
 
 > **[Image Placeholder 5.3.1: End-to-End AWS Serverless Lakehouse Architecture Diagram]**  
-> *Insert your AWS Architecture Diagram showing Remote ClickHouse → Multi-AZ VPC (Private Subnets, NAT Gateway, S3 VPC Endpoint) → EventBridge & Step Functions → Lambda & Glue Crawler → S3 Bronze/Silver/Gold → dbt-athena & Athena → Metabase.*
+![End-to-End AWS Serverless Lakehouse Architecture](/images/5-Workshop/5.3-Architecture-data-flow/system.png)
 
 #### 1. Multi-AZ VPC Networking & Security Layer
 * **Virtual Private Cloud:** Provisioned across two Availability Zones (us-east-1a and us-east-1b) with CIDR 10.0.0.0/16, two public subnets (10.0.1.0/24, 10.0.2.0/24), and two private subnets (10.0.11.0/24, 10.0.12.0/24).
@@ -28,4 +28,4 @@ The LaplapTech Cloud Data Lakehouse Platform decouples storage, metadata, and co
 * **Gold Layer (laplaptech_gold):** dbt builds a 7-table dimensional Star Schema and business mart layer in s3://laplaptech-gold/ comprising 2 dimensions (dim_laptop, dim_date), 2 facts (fact_laptop_benchmark, fact_user_events), and 3 analytical marts (mart_laptop_demand_vs_benchmark, mart_user_sessions, mart_search_intent), validated by 127 automated dbt tests.
 
 > **[Image Placeholder 5.3.2: Gold Layer Dimensional Star Schema & dbt Lineage DAG]**  
-> *Insert your dbt Docs Lineage Graph screenshot showing the flow from 6 Bronze sources → 6 Silver Iceberg tables → 7 Gold Star Schema & Mart tables.*
+![Gold Layer Dimensional Star Schema & dbt Lineage DAG](/images/5-Workshop/5.3-Architecture-data-flow/lineage-graph.png)

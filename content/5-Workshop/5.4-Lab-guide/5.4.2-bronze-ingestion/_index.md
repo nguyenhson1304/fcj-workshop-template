@@ -28,7 +28,7 @@ The script groups historical records by UTC event date, compresses each daily ba
 
 **[Image Placeholder 5.4.2-A: Historical Backfill Terminal Progress]**
 
-*Insert a screenshot of the terminal showing backfill_events.py uploading daily Gzipped NDJSON partitions to s3://laplaptech-bronze/.*
+![Historical Backfill Terminal Progress](/images/5-Workshop/5.4-Lab-guide/5.4.2-bronze-ingestion/backfill-events.png)
 
 ### 3. Trigger the Daily Ingestion Pipeline in AWS Step Functions
 
@@ -43,4 +43,4 @@ The script groups historical records by UTC event date, compresses each daily ba
 
 **[Image Placeholder 5.4.2-B: AWS Step Functions Execution Graph]**
 
-*Insert a screenshot of the AWS Step Functions execution graph showing all states in green (Succeeded).*
+![AWS Step Functions Execution Graph](/images/5-Workshop/5.4-Lab-guide/5.4.2-bronze-ingestion/daily-ingestion.png)

@@ -39,4 +39,4 @@ The workshop progresses sequentially through four architectural stages:
 4. **Stage 4 — Serving, Automation & Clean-Up:** Schedule daily builds in GitHub Actions, publish interactive executive dashboards in Metabase connected to Amazon Athena, and run terraform destroy to eliminate ongoing cloud costs.
 
 > **[Image Placeholder 5.1: End-to-End Workshop Roadmap & Medallion Data Flow Diagram]**  
-> *Insert your high-level architecture diagram illustrating ClickHouse Source → AWS Lambda / Step Functions → S3 Bronze → S3 Silver (Apache Iceberg) → S3 Gold (Star Schema) → Metabase BI.*
+![Data architecture](/images/5-Workshop/5.1-Workshop-overview/data-architecture.png)

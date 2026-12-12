@@ -55,6 +55,8 @@ dbt run --select gold
 
 Confirm that all seven models complete with **OK created sql table model** in laplaptech_gold.
 
+![dbt Run Gold Execution Output](/images/5-Workshop/5.4-Lab-guide/5.4.5-gold-dbt/dbt-run-gold.png)
+
 ### 4. Generate and Inspect the Interactive Lineage Graph
 
 Compile the project metadata catalog and serve the interactive dbt documentation site locally:
@@ -68,4 +70,4 @@ Open http://localhost:8080 in your browser and click the blue **Lineage Graph** 
 
 **[Image Placeholder 5.4.5: Interactive dbt Lineage Graph]**
 
-*Insert a screenshot of the dbt docs Lineage Graph showing all six Bronze sources, six Silver models, and seven Gold models.*
+![dbt Run Gold Execution Output](/images/5-Workshop/5.4-Lab-guide/5.4.5-gold-dbt/lineage-graph.png)

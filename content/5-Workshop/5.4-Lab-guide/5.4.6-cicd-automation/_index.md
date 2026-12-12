@@ -81,7 +81,7 @@ jobs:
 
 **[Image Placeholder 5.4.6-A: GitHub Actions Repository Secrets]**
 
-*Insert a screenshot of your GitHub repository Secrets and variables → Actions page showing AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY configured.*
+![GitHub Actions Repository Secrets](/images/5-Workshop/5.4-Lab-guide/5.4.6-cicd-automation/github-repo-secrets.png)
 
 ### 3. Trigger a Live Verification Run
 
@@ -92,4 +92,4 @@ jobs:
 
 **[Image Placeholder 5.4.6-B: GitHub Actions Daily dbt Build Workflow]**
 
-*Insert a screenshot of the GitHub Actions UI showing a successful green run of Daily dbt Build (Silver & Gold).*
+![GitHub Actions Daily dbt Build Workflow](/images/5-Workshop/5.4-Lab-guide/5.4.6-cicd-automation/github-actions.png)

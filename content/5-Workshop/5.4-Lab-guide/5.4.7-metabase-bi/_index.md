@@ -36,7 +36,7 @@ Wait approximately 45 seconds for the Metabase server to initialize, then naviga
 
 **[Image Placeholder 5.4.7-A: Metabase Amazon Athena Database Connection]**
 
-*Insert a screenshot of the Metabase Admin settings → Databases configuration screen connected to laplaptech_gold.*
+![Metabase Amazon Athena Database Connection](/images/5-Workshop/5.4-Lab-guide/5.4.7-metabase-bi/add-athena.png)
 
 ### 3. Build Analytical Dashboards
 
@@ -49,4 +49,6 @@ Create two interactive dashboards inside **Our analytics**:
 
 **[Image Placeholder 5.4.7-B: Metabase Executive Analytics Dashboards]**
 
-*Insert screenshots of your two Metabase dashboards displaying LaplapTech benchmark coverage, demand rankings, and user discovery funnel KPIs.*
+![Metabase Amazon Athena Database Connection](/images/5-Workshop/5.4-Lab-guide/5.4.7-metabase-bi/dashboard-01.png)
+
+![Metabase Amazon Athena Database Connection](/images/5-Workshop/5.4-Lab-guide/5.4.7-metabase-bi/dashboard-02.png)

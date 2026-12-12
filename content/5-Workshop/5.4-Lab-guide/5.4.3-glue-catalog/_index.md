@@ -23,7 +23,7 @@ After Step Functions finishes running laplaptech-bronze-crawler, verify that all
 
 **[Image Placeholder 5.4.3-A: AWS Glue Data Catalog Bronze Tables]**
 
-*Insert a screenshot of the laplaptech_bronze database in AWS Glue showing all six discovered tables.*
+![AWS Glue Data Catalog Bronze Tables](/images/5-Workshop/5.4-Lab-guide/5.4.3-glue-catalog/bronze-db-glue.png)
 
 ### 2. Validate Raw Bronze Data in Amazon Athena
 
@@ -48,4 +48,4 @@ Confirm that Athena returns results in seconds without errors.
 
 **[Image Placeholder 5.4.3-B: Amazon Athena Bronze Validation Query]**
 
-*Insert a screenshot of the Amazon Athena Query Editor showing successful query execution against laplaptech_bronze.user_event_tracking.*
+![Amazon Athena Bronze Validation Query](/images/5-Workshop/5.4-Lab-guide/5.4.3-glue-catalog/query.png)

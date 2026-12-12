@@ -37,7 +37,7 @@ Wait approximately 2–3 minutes for the NAT Gateway and VPC endpoints to finish
 
 **[Image Placeholder 5.4.1-A: Terraform Apply Output]**
 
-*Insert a screenshot of your terminal showing Apply complete! along with the Terraform output values.*
+![Terraform Apply Output](/images/5-Workshop/5.4-Lab-guide/5.4.1-terraform-infra/terraform-apply.png)
 
 ### 3. Store ClickHouse Credentials in AWS Secrets Manager
 
@@ -60,4 +60,4 @@ aws secretsmanager describe-secret `
 
 **[Image Placeholder 5.4.1-B: AWS Secrets Manager Console Verification]**
 
-*Insert a screenshot of the laplaptech/clickhouse-credentials secret in the AWS Secrets Manager console. Do not expose the actual secret value or credentials in the screenshot.*
+![Terraform Apply Output](/images/5-Workshop/5.4-Lab-guide/5.4.1-terraform-infra/secretsmanager.png)

@@ -37,6 +37,8 @@ dbt debug
 
 Confirm that the output ends with **All checks passed!**.
 
+![dbt debug checks](/images/5-Workshop/5.4-Lab-guide/5.4.4-silver-dbt/dbt-debug.png)
+
 ### 2. Review Silver Layer Modeling Logic
 
 The Silver models located in laplaptech/models/silver/ preserve a 1:1 grain with the six source entities while materializing them as **Apache Iceberg** tables backed by **Snappy-compressed Parquet**:
@@ -57,4 +59,4 @@ Confirm that all six models complete with **OK created sql table model** (and **
 
 **[Image Placeholder 5.4.4: dbt Run Silver Execution Output]**
 
-*Insert a screenshot of your terminal showing dbt run --select silver completing all six Apache Iceberg tables.*
+![dbt Run Silver Execution Output](/images/5-Workshop/5.4-Lab-guide/5.4.4-silver-dbt/dbt-run-silver.png)

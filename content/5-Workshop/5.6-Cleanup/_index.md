@@ -47,4 +47,4 @@ Once Terraform prints **Destroy complete!**, perform a quick check in **us-east-
 
 **[Image Placeholder 5.6: Terraform Destroy Completion Output]**
 
-*Insert a screenshot of your terminal showing Destroy complete! with all AWS resources cleanly removed.*
+![Terraform Destroy Completion Output](/images/5-Workshop/5.6-Cleanup/terraform-destroy.png)

@@ -15,7 +15,7 @@ To ensure production reliability, data accuracy, and cost governance across the 
 
 **[Image Placeholder 5.5-A: CloudWatch Lambda Execution Logs]**
 
-*Insert a screenshot of CloudWatch Logs showing successful row exports for all six tables and the REPORT duration/memory summary.*
+![CloudWatch Lambda Execution Logs](/images/5-Workshop/5.5-Testing-validation/cloudwatch.png)
 
 ### 2. Automated Data Quality Gates (dbt test)
 
@@ -30,7 +30,7 @@ Confirm that all 127 schema and custom data tests pass (**PASS=127** with **ERRO
 
 **[Image Placeholder 5.5-B: dbt Test Quality Suite Results]**
 
-*Insert a screenshot of your terminal showing dbt test passing all 127 data quality checks with zero errors.*
+![dbt Test](/images/5-Workshop/5.5-Testing-validation/dbt-test.png)
 
 ### 3. End-to-End KPI & Row-Count Reconciliation in Amazon Athena
 
@@ -48,8 +48,4 @@ SELECT 'gold_sessions' AS layer, COUNT(*) AS row_count FROM laplaptech_gold.mart
 
 **[Image Placeholder 5.5-C: Amazon Athena Cross-Layer Reconciliation]**
 
-*Insert a screenshot of Amazon Athena returning verified row counts across Bronze, Silver, and Gold.*
-
-### 4. Cost Monitoring & AWS Budgets Alerting
-
-- Open **AWS Billing and Cost Management** → **Budgets** and verify that a monthly cost budget alert (e.g., $10.00 threshold) is active so email notifications trigger automatically if a NAT Gateway is accidentally left running idle[cite: 4, 7].
+![query](/images/5-Workshop/5.5-Testing-validation/query.png)

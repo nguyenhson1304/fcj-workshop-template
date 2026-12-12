@@ -114,29 +114,17 @@ The platform separates storage, metadata, and compute across a secure Multi-AZ A
 
 #### Infrastructure & Operational Costs (Monthly Estimate)
 
-*(Note: Costs reflect active development/demo usage in us-east-1; running terraform destroy when idle eliminates ongoing VPC NAT Gateway charges.)*
 
 * **AWS Services:**
 
-  * **Amazon S3 Standard:** ~$0.05/month (~1–2 GB across Bronze, Silver, Gold buckets).
+![aws services pricing estimate](/images/2-Proposal/pricing-estimate.png)
 
-  * **AWS Lambda:** $0.00/month (covered under AWS Free Tier: 1 daily invocation, 512–1024 MB memory).
-
-  * **AWS Step Functions & EventBridge:** $0.00/month (covered under Free Tier: ~30 state transitions/month).
-
-  * **AWS Glue Data Catalog & Crawler:** ~$0.15/month (first 1M catalog objects free; minimal daily crawler DPU runtime).
-
-  * **Amazon Athena:** ~$0.10/month ($5.00/TB scanned; Parquet compression keeps daily dbt & BI scans under a few GBs).
-
-  * **AWS Secrets Manager:** $0.40/month (1 secret storing ClickHouse credentials).
-
-  * **Amazon VPC (NAT Gateway — 1 AZ):** ~$32.40/month (~$0.045/hour if kept running 24/7; ~$1.08/day during active workshop/demo days).
+https://calculator.aws/#/estimate?id=211aeb54cb2d931d7ce5e08ab5752fb07916d5e3
 
 * **Third-Party / Open-Source Tools:**
 
   * **Terraform, dbt-athena, GitHub Actions, Metabase (Local/Docker):** $0.00/month.
 
-**Estimated Total:** **~$0.70/month** (serverless data stack only) or **~$33.10/month** (with 24/7 single-AZ NAT Gateway active).
 
 ### 7. Risk Assessment
 

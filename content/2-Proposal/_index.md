@@ -52,7 +52,7 @@ We implement a **Serverless Medallion Data Lakehouse** on AWS managed via Terraf
 
 The platform separates storage, metadata, and compute across a secure Multi-AZ AWS network and a three-tier Medallion Lakehouse:
 
-![System architecture](/images/2-Proposal/system-architecture.png)
+![System architecture](/images/2-Proposal/system.png)
 
 #### AWS Services & Open-Source Tools Used
 

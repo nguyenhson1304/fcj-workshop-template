@@ -1,37 +1,50 @@
 ---
-title : "Dọn dẹp tài nguyên"
-date : 2024-01-01
-weight : 6
-chapter : false
-pre : " <b> 5.6. </b> "
+title: "Dọn dẹp"
+date: 2026-12-11
+weight: 6
+chapter: false
+pre: "<b>5.6.</b>"
 ---
 
-#### Dọn dẹp tài nguyên
+Để tránh các khoản phí AWS tính theo giờ phát sinh liên tục — đặc biệt là NAT Gateway của VPC (khoảng $0.045/giờ) — hãy làm theo thứ tự các bước sau để gỡ bỏ an toàn tài nguyên cục bộ và trên cloud sau khi hoàn thành workshop hoặc demo.
 
-Xin chúc mừng bạn đã hoàn thành xong lab này!
-Trong lab này, bạn đã học về các mô hình kiến trúc để truy cập Amazon S3 mà không sử dụng Public Internet.
+### 1. Dừng và xóa container Metabase cục bộ
 
-+ Bằng cách tạo Gateway endpoint, bạn đã cho phép giao tiếp trực tiếp giữa các tài nguyên EC2 và Amazon S3, mà không đi qua Internet Gateway.
-Bằng cách tạo Interface endpoint, bạn đã mở rộng kết nối S3 đến các tài nguyên chạy trên trung tâm dữ liệu trên chỗ của bạn thông qua AWS Site-to-Site VPN hoặc Direct Connect.
+Từ thư mục chứa `docker-compose.yml`, dừng container Docker Metabase đang chạy:
 
-#### Dọn dẹp
-1. Điều hướng đến Hosted Zones trên phía trái của bảng điều khiển Route 53. Nhấp vào tên của  s3.us-east-1.amazonaws.com zone. Nhấp vào Delete và xác nhận việc xóa bằng cách nhập từ khóa "delete".
+```powershell
+docker compose down
+```
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/delete-zone.png)
+### 2. Xóa toàn bộ object trong các bucket Amazon S3 Medallion
 
-2. Disassociate Route 53 Resolver Rule - myS3Rule from "VPC Onprem" and Delete it. 
+AWS không cho Terraform xóa bucket S3 còn chứa object. Dùng AWS CLI để xóa nội dung cả ba bucket (bao gồm log truy vấn Athena trong laplaptech-gold/athena-query-results/):
 
-![hosted zone](/images/5-Workshop/5.6-Cleanup/vpc.png)
+```powershell
+aws s3 rm s3://laplaptech-bronze --recursive
+aws s3 rm s3://laplaptech-silver --recursive
+aws s3 rm s3://laplaptech-gold --recursive
+```
 
-4.Mở console của CloudFormation và xóa hai stack CloudFormation mà bạn đã tạo cho bài thực hành này:
-+ PLOnpremSetup
-+ PLCloudSetup
+### 3. Hủy hạ tầng AWS bằng Terraform
 
-![delete stack](/images/5-Workshop/5.6-Cleanup/delete-stack.png)
+Điều hướng đến thư mục infrastructure và chạy terraform destroy:
 
-5. Xóa các S3 bucket
+```powershell
+cd infrastructure
+terraform destroy -auto-approve
+```
 
-+ Mở bảng điều khiển S3
-+ Chọn bucket chúng ta đã tạo cho lab, nhấp chuột và xác nhận là empty. Nhấp Delete và xác nhận delete.
-+ 
-![delete s3](/images/5-Workshop/5.6-Cleanup/delete-s3.png)
+*(Lưu ý: AWS cần khoảng 15–20 phút để tháo và xóa Elastic Network Interface (ENI) gắn với Lambda function trong private subnet trước khi xóa VPC.)*
+
+### 4. Xác minh lần cuối trong AWS Console
+
+Sau khi Terraform hiển thị **Destroy complete!**, kiểm tra nhanh tại **us-east-1** để xác nhận không còn tài nguyên tính phí:
+
+- **VPC Console → NAT Gateways:** Xác nhận trạng thái là **Deleted** (không còn NAT Gateway ở trạng thái Available).
+- **S3 Console:** Xác nhận các bucket laplaptech-bronze, laplaptech-silver và laplaptech-gold đã bị xóa.
+- **Secrets Manager:** Xác nhận laplaptech/clickhouse-credentials đã bị xóa.
+
+**[Vị trí ảnh 5.6: Kết quả hoàn tất Terraform Destroy]**
+
+![Kết quả hoàn tất Terraform Destroy](/images/5-Workshop/5.6-Cleanup/terraform-destroy.png)
